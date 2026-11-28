@@ -1,0 +1,9 @@
+{
+  "name": "shobdolekha-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shobdolekha public informational website",
+  "scripts": {
+    "start": "npx serve public"
+  }
+}
