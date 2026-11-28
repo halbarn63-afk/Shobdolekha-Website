@@ -1,0 +1,33 @@
+
+name: Extract Shobdolekha Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract Website ZIP
+        run: |
+          unzip -q Shobdolekha-Website-Red-White.zip -d extracted
+          cp -a extracted/shobdolekha-website/. .
+          rm -rf extracted
+          rm -f Shobdolekha-Website-Red-White.zip
+
+      - name: Save Website Files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Shobdolekha website files"
+            git push
+          fi
